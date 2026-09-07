@@ -13,6 +13,8 @@ import { LitElement, css, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators";
 import { isComponentLoaded } from "../../../common/config/is_component_loaded";
 import "../../../components/ha-card";
+// Modified by Emad - B10: product name, "Based on Home Assistant" attribution with the NOTICE link, no foundation card (doc 06 §4, §8).
+import type { LocalizeFunc } from "../../../common/translations/localize";
 import "../../../components/ha-logo-svg";
 import "../../../components/ha-svg-icon";
 import "../../../components/item/ha-list-item-button";
@@ -105,6 +107,8 @@ class HaConfigInfo extends LitElement {
       (window as any).CUSTOM_UI_LIST || [];
 
     const isDark = this.hass.themes?.darkMode || false;
+    // Emad attribution keys live in src/translations/emad, outside the generated LocalizeKeys union.
+    const localizeEmad = this.hass.localize as unknown as LocalizeFunc<string>;
 
     return html`
       <hass-subpage
@@ -115,11 +119,7 @@ class HaConfigInfo extends LitElement {
       >
         <div class="content">
           <ha-card outlined class="header">
-            <a
-              href=${documentationUrl(this.hass, "")}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://emad-app.online" target="_blank" rel="noreferrer">
               <ha-logo-svg
                 title=${this.hass.localize(
                   "ui.panel.config.info.home_assistant_logo"
@@ -127,7 +127,7 @@ class HaConfigInfo extends LitElement {
               >
               </ha-logo-svg>
             </a>
-            <p>Home Assistant</p>
+            <p>Emad Site Controller</p>
             <ul class="versions">
               <li>
                 <span class="version-label"
@@ -193,14 +193,11 @@ class HaConfigInfo extends LitElement {
           </ha-card>
           <ha-card outlined class="ohf ${isDark ? "dark" : ""}">
             <div>
-              ${this.hass.localize("ui.panel.config.info.proud_part_of")}
+              ${localizeEmad("ui.panel.config.info.emad_based_on", { version: hass.connection.haVersion })}
             </div>
-            <a
-              href="https://www.openhomefoundation.org"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/static/icons/ohf.svg" alt="Open Home Foundation" />
+            <div>${localizeEmad("ui.panel.config.info.emad_trademark")}</div>
+            <a href="/static/emad/NOTICE.txt" target="_blank" rel="noreferrer">
+              ${localizeEmad("ui.panel.config.info.emad_notice")}
             </a>
           </ha-card>
 
