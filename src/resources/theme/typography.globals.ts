@@ -3,7 +3,7 @@ import { extractDerivedVars, extractVar } from "../../common/style/derived-css-v
 
 export const typographyStyles = css`
   html {
-    --ha-font-family-body: Roboto, Noto, sans-serif;
+    --ha-font-family-body: "Space Grotesk", "Noto Sans Arabic", Roboto, Noto, sans-serif; /* Modified by Emad: B14/B16 */
     --ha-font-family-code: monospace;
     --ha-font-family-longform: ui-sans-serif, system-ui, sans-serif;
 

@@ -14,18 +14,18 @@ export const coreColorStyles = css`
     --ha-color-black: #000000;
     --ha-color-white: #ffffff;
 
-    /* primary */
-    --ha-color-primary-05: #001721;
-    --ha-color-primary-10: #002e3e;
-    --ha-color-primary-20: #004156;
-    --ha-color-primary-30: #006787;
-    --ha-color-primary-40: #009ac7;
-    --ha-color-primary-50: #18bcf2;
-    --ha-color-primary-60: #37c8fd;
-    --ha-color-primary-70: #7bd4fb;
-    --ha-color-primary-80: #b9e6fc;
-    --ha-color-primary-90: #dff3fc;
-    --ha-color-primary-95: #eff9fe;
+    /* primary - Modified by Emad: B14 Emad mint ramp around #69E1B7 (doc 06 §2, §4) */
+    --ha-color-primary-05: #0b2a1f;
+    --ha-color-primary-10: #10402f;
+    --ha-color-primary-20: #176b4e;
+    --ha-color-primary-30: #1e8a64;
+    --ha-color-primary-40: #2fa57c;
+    --ha-color-primary-50: #69e1b7;
+    --ha-color-primary-60: #8be8c8;
+    --ha-color-primary-70: #adefd8;
+    --ha-color-primary-80: #cef5e8;
+    --ha-color-primary-90: #e7faf3;
+    --ha-color-primary-95: #f3fdf9;
 
     /* neutral */
     --ha-color-neutral-05: #141414;
