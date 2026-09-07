@@ -244,20 +244,26 @@ export class HaPanelEmadConnect extends LitElement {
         type: WS_PREVIEW,
         input: this._input,
       });
+      let previewError: string | undefined;
       if (
         !result.ok &&
         result.error === "host_not_allowed" &&
         this.hass.user?.is_owner
       ) {
         // Show the card with the override checkbox: preview again with the owner's acceptance.
+        // The card stays even when that foreign cloud cannot be previewed (T-LK3): the owner must
+        // see the host they are about to accept; the preview failure shows inside the card.
         const untrusted = await this.hass.callWS<EmadPreviewResult>({
           type: WS_PREVIEW,
           input: this._input,
           acceptHost: true,
         });
-        result = untrusted.ok
-          ? { ...untrusted, hostTrusted: false }
-          : { ...result, ...untrusted, hostTrusted: false };
+        if (untrusted.ok) {
+          result = { ...untrusted, hostTrusted: false };
+        } else {
+          result = { ...result, hostTrusted: false };
+          previewError = untrusted.error || "cannot_connect";
+        }
       }
       if (
         result.ok ||
@@ -265,7 +271,7 @@ export class HaPanelEmadConnect extends LitElement {
       ) {
         this._preview = result;
         this._phase = "previewing";
-        this._error = result.ok ? undefined : undefined;
+        this._error = previewError;
       } else {
         this._error = result.error || "unknown";
       }
