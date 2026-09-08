@@ -61,6 +61,30 @@ export class HaPanelEmadConnect extends LitElement {
     super.connectedCallback();
     this._ensureTranslations();
     this._subscribe();
+    this._prefillFromHash();
+  }
+
+  /**
+   * `/emad-connect#v=1&c=…&api=…&b=…` (doc 19 §2.6 "Open on my site controller"):
+   * the connect-site page hands the link over in the URL fragment, so pre-fill
+   * the paste field with a full link the parser accepts and scrub the fragment
+   * from the address bar. Additive; nothing is sent anywhere until Check link.
+   */
+  private _prefillFromHash(): void {
+    const fragment = window.location.hash.replace(/^#/, "");
+    if (!fragment || this._input) {
+      return;
+    }
+    const params = new URLSearchParams(fragment);
+    if (!params.get("v") || !params.get("c")) {
+      return;
+    }
+    this._input = `https://emad-app.online/connect-site#${fragment}`;
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + window.location.search
+    );
   }
 
   public disconnectedCallback(): void {
