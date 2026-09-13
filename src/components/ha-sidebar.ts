@@ -11,7 +11,9 @@ import { css, html, LitElement, nothing } from "lit";
 import { customElement, property, query, state } from "lit/decorators";
 import { classMap } from "lit/directives/class-map";
 import memoizeOne from "memoize-one";
+// Modified by Emad - B5 title + building name, F2/B13 Emad panel order and non-admin hiding, F5 connect pin/badge/redirect (doc 19 §3.4).
 import { fireEvent } from "../common/dom/fire_event";
+import { navigate } from "../common/navigate";
 import { toggleAttribute } from "../common/dom/toggle_attribute";
 import { stringCompare } from "../common/string/compare";
 import { computeRTL } from "../common/util/compute_rtl";
@@ -53,6 +55,17 @@ const SORT_VALUE_URL_PATHS = {
   logbook: 3,
   history: 4,
 };
+// Emad group first, in this order; emad-connect sits last in the group ("Cloud link") once enrolled.
+const EMAD_PANEL_ORDER = [
+  "emad-twin",
+  "emad-parking",
+  "emad-alarms",
+  "emad-units",
+  "emad-connect",
+];
+const EMAD_HIDDEN_FOR_USERS = ["energy", "map", "media-browser", "todo"];
+const EMAD_CONNECT_PANEL = "emad-connect";
+const EMAD_REDIRECT_KEY = "emad-connect-redirected";
 
 const panelSorter = (
   reverseSort: string[],
@@ -78,6 +91,12 @@ const defaultPanelSorter = (
   b: PanelInfo,
   language: string
 ) => {
+  const aEmad = EMAD_PANEL_ORDER.indexOf(a.url_path);
+  const bEmad = EMAD_PANEL_ORDER.indexOf(b.url_path);
+  if (aEmad !== -1 || bEmad !== -1) {
+    return aEmad === -1 ? 1 : bEmad === -1 ? -1 : aEmad - bEmad;
+  }
+
   // Put all the Lovelace at the top.
   const aLovelace = a.component_name === "lovelace";
   const bLovelace = b.component_name === "lovelace";
@@ -170,8 +189,7 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
   @property({ attribute: "always-expand", type: Boolean })
   public alwaysExpand = false;
 
-  @property({ attribute: "sidebar-title" }) public sidebarTitle =
-    "Home Assistant";
+  @property({ attribute: "sidebar-title" }) public sidebarTitle = "Emad BMS";
 
   @state() private _notifications?: PersistentNotification[];
 
@@ -279,6 +297,29 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
   protected firstUpdated(changedProps: PropertyValues<this>) {
     super.firstUpdated(changedProps);
     this._subscribePersistentNotifications();
+    this._emadRedirectIfUnenrolled();
+  }
+
+  private _emadCloudLinkUp(): boolean {
+    return this.hass.states["binary_sensor.emad_cloud_link"]?.state === "on";
+  }
+
+  // F5: an administrator opening a not-yet-enrolled controller lands on the connect panel once per browser session.
+  private _emadRedirectIfUnenrolled(): void {
+    try {
+      if (
+        !this.hass.user?.is_admin ||
+        !this.hass.panels?.[EMAD_CONNECT_PANEL] ||
+        this.hass.states["sensor.emad_site_status"]?.state !== "unenrolled" ||
+        sessionStorage.getItem(EMAD_REDIRECT_KEY)
+      ) {
+        return;
+      }
+      sessionStorage.setItem(EMAD_REDIRECT_KEY, "1");
+      navigate(`/${EMAD_CONNECT_PANEL}`);
+    } catch (_err) {
+      // storage unavailable (private mode): no redirect
+    }
   }
 
   private _subscribePersistentNotifications(): void {
@@ -352,7 +393,10 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
             `
           : nothing
       }
-      <div class="title">${this.sidebarTitle}</div>
+      <div class="title">
+        ${this.sidebarTitle}
+        <div class="subtitle">${this.hass.config.location_name}</div>
+      </div>
     </div>`;
   }
 
@@ -393,13 +437,30 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
 
     const defaultPanel = getDefaultPanelUrlPath(this.hass);
 
-    const [beforeSpacer, afterSpacer] = computePanels(
+    const [computedBeforeSpacer, afterSpacer] = computePanels(
       this.hass.panels,
       defaultPanel,
       this._panelOrder,
       this._hiddenPanels,
       this.hass.locale
     );
+    let beforeSpacer = computedBeforeSpacer;
+    if (!this.hass.user?.is_admin) {
+      beforeSpacer = beforeSpacer.filter(
+        (panel) => !EMAD_HIDDEN_FOR_USERS.includes(panel.url_path)
+      );
+    }
+    if (!this._emadCloudLinkUp()) {
+      const connect = beforeSpacer.find(
+        (panel) => panel.url_path === EMAD_CONNECT_PANEL
+      );
+      if (connect) {
+        beforeSpacer = [
+          connect,
+          ...beforeSpacer.filter((panel) => panel !== connect),
+        ];
+      }
+    }
 
     // prettier-ignore
     return html`<div class="panels-list">
@@ -452,7 +513,7 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
       <ha-list-item-button
         .href=${`/${urlPath}`}
         id="sidebar-panel-${urlPath}"
-        class=${classMap({ selected: isSelected })}
+        class=${classMap({ selected: isSelected, "emad-attention": urlPath === EMAD_CONNECT_PANEL && !this._emadCloudLinkUp() })}
       >
         ${
           iconPath
@@ -714,6 +775,15 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
         }
         .menu ha-icon-button {
           color: var(--sidebar-icon-color);
+        }
+        .subtitle {
+          font-size: var(--ha-font-size-s, 12px);
+          font-weight: var(--ha-font-weight-normal, 400);
+          line-height: 1.2;
+          opacity: 0.72;
+        }
+        .emad-attention {
+          --md-list-item-label-text-color: var(--error-color);
         }
         .title {
           margin-left: 3px;

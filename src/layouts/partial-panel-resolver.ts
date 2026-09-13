@@ -19,7 +19,13 @@ import { HassRouterPage } from "./hass-router-page";
 
 const CACHE_URL_PATHS = ["lovelace", "home", "config"];
 const PANEL_READY_TIMEOUT = 2000;
+// Modified by Emad - F1: the Emad built-in panels registered at runtime by emad_bms (doc 13 §4.1, doc 19 §3.4 LK-FE1).
 const COMPONENTS = {
+  "emad-connect": () => import("../panels/emad-connect/ha-panel-emad-connect"),
+  "emad-twin": () => import("../panels/emad-twin/ha-panel-emad-twin"),
+  "emad-parking": () => import("../panels/emad-parking/ha-panel-emad-parking"),
+  "emad-units": () => import("../panels/emad-units/ha-panel-emad-units"),
+  "emad-alarms": () => import("../panels/emad-alarms/ha-panel-emad-alarms"),
   app: () => import("../panels/app/ha-panel-app"),
   energy: () => import("../panels/energy/ha-panel-energy"),
   calendar: () => import("../panels/calendar/ha-panel-calendar"),

@@ -1,0 +1,61 @@
+# Modified by Emad — CI for the Emad fork of the Home Assistant frontend (PLAN.md P2-01/P2-04).
+# Builds the fork on the pinned tag's toolchain, checks the branding assertions, and publishes the
+# wheel `home_assistant_frontend-<upstream version>-py3-none-any.whl` as a workflow artefact so the
+# emad-site-controller image build (doc 13 §5) can consume it. The wheel keeps the upstream version
+# string on purpose: core's `home-assistant-frontend==<pin>` requirement resolves to our build.
+name: build
+
+on:
+  push:
+    branches: ["emad/**"]
+  pull_request:
+    branches: ["emad/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: bootstrap · translations · build · wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Enable corepack (yarn from packageManager)
+        run: corepack enable
+      - name: Bootstrap
+        run: script/bootstrap
+      - name: Fetch nightly translations (GitHub token, no Lokalise)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: script/setup_translations
+      - name: Build
+        run: yarn build
+      - name: Branding assertions (no "Home Assistant" outside the attribution allow-list)
+        run: node script/emad-check-strings.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Wheel (upstream version string)
+        run: |
+          python -m pip install --quiet build
+          python -m build --wheel
+          ls -la dist/
+          python - <<'PY'
+          import zipfile, glob
+          whl = glob.glob("dist/home_assistant_frontend-*.whl")[0]
+          names = zipfile.ZipFile(whl).namelist()
+          assert any(n.startswith("hass_frontend/") for n in names), "hass_frontend/ missing from wheel"
+          assert "hass_frontend/index.html" in names, "index.html missing from wheel"
+          print(whl, len(names), "files")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: home-assistant-frontend-wheel
+          path: dist/home_assistant_frontend-*.whl
+          if-no-files-found: error
+          retention-days: 30

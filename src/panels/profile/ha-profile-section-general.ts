@@ -26,7 +26,7 @@ import "./ha-pick-date-format-row";
 import "./ha-pick-first-weekday-row";
 import "./ha-pick-language-row";
 import "./ha-pick-number-format-row";
-import "./ha-pick-theme-row";
+// Modified by Emad - B15: the theme is fleet-wide, the per-user theme picker is hidden (doc 06 §4).
 import "./ha-pick-time-format-row";
 import "./ha-pick-time-zone-row";
 import "./ha-push-notifications-row";
@@ -136,10 +136,6 @@ class HaProfileSectionGeneral extends LitElement {
               .narrow=${this.narrow}
               .hass=${this.hass}
             ></ha-pick-language-row>
-            <ha-pick-theme-row
-              .narrow=${this.narrow}
-              .hass=${this.hass}
-            ></ha-pick-theme-row>
             <ha-pick-dashboard-row
               .narrow=${this.narrow}
               .hass=${this.hass}

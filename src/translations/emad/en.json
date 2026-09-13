@@ -1,0 +1,97 @@
+{
+  "ui": {
+    "panel": {
+      "config": {
+        "info": {
+          "emad_based_on": "Based on Home Assistant {version} — Apache License 2.0",
+          "emad_notice": "Licence and third-party notices",
+          "emad_trademark": "Home Assistant is a trademark of the Open Home Foundation. Emad Site Controller is not affiliated with or endorsed by the Open Home Foundation."
+        }
+      },
+      "emad-connect": {
+        "title": "Emad",
+        "cloud_link": "Cloud link",
+        "product": "Emad Site Controller",
+        "unenrolled": {
+          "header": "Connect this controller to your building",
+          "intro": "Paste the connection link your administrator sent you, or type the 10-character code.",
+          "hint": "The link comes from the Emad administrator of your building (Site controller tab). It works once and expires after 24 hours.",
+          "field": "Connection link or code",
+          "scan": "Scan QR",
+          "check": "Check link",
+          "checking": "Checking…",
+          "scan_hint": "Point the camera at the QR code shown in the Emad admin console.",
+          "scan_unsupported": "QR scanning needs a browser with the barcode detector; paste the link instead."
+        },
+        "preview": {
+          "cloud": "Cloud",
+          "trusted": "trusted",
+          "untrusted": "not on the trusted list",
+          "valid_until": "Link valid until {expires}",
+          "accept_host": "I understand this cloud host is not on the trusted list and I want to connect anyway (owner only)",
+          "connect": "Connect",
+          "cancel": "Cancel",
+          "bare_code": "Bare code — the controller will use its default cloud"
+        },
+        "connecting": {
+          "header": "Connecting…",
+          "redeeming": "Redeeming the link",
+          "saving": "Saving the credentials",
+          "hello": "Saying hello to the cloud"
+        },
+        "status": {
+          "connected": "Connected to {building}",
+          "cloud_unreachable": "Cloud unreachable since {since} — the building keeps running locally",
+          "reauth_required": "This controller was disconnected by an administrator",
+          "reconnect": "Reconnect",
+          "disconnect": "Disconnect",
+          "disconnect_confirm": "Disconnect this controller from Emad? The administrator will see it as offline and a new link will be needed to reconnect.",
+          "building": "Building",
+          "organization": "Organisation",
+          "transport": "Transport",
+          "cloud": "Cloud",
+          "last_hello": "Last hello",
+          "last_sync": "Last sync",
+          "outbox": "Queued envelopes",
+          "config_revision": "Config revision",
+          "versions": "Versions",
+          "runtime": "Runtime",
+          "twin": "Twin",
+          "twin_revision": "Revision {revision}",
+          "twin_syncing": "Twin: downloading {done} / {total} files",
+          "twin_not_synced": "Not synced yet",
+          "open_twin": "Open twin",
+          "never": "never",
+          "entity_count": "{count} entities published"
+        },
+        "error": {
+          "invalid_format": "This is not an Emad connection link or a 10-character code.",
+          "unsupported_version": "This link was made for a newer site controller. Update the controller or ask for a new link.",
+          "host_not_allowed": "The cloud host in this link is not on the trusted list.",
+          "invalid_or_expired": "This link is invalid, already used or expired. Ask your administrator for a new one.",
+          "rate_limited": "Too many attempts. Try again in a minute.",
+          "cannot_connect": "The Emad cloud could not be reached. Check the internet connection and try again.",
+          "owner_required": "Only the owner of this controller can accept an untrusted cloud host.",
+          "single_instance_allowed": "This controller is already connected to a building.",
+          "unknown": "Something went wrong. Check the logs for custom_components.emad_bms."
+        }
+      },
+      "emad-twin": {
+        "title": "Twin",
+        "placeholder": "Available after the twin sync."
+      },
+      "emad-parking": {
+        "title": "Parking",
+        "placeholder": "Available after the twin sync."
+      },
+      "emad-units": {
+        "title": "Units",
+        "placeholder": "Available after the twin sync."
+      },
+      "emad-alarms": {
+        "title": "Alarms",
+        "placeholder": "Available after the twin sync."
+      }
+    }
+  }
+}
