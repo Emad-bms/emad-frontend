@@ -40,6 +40,13 @@ import type { LovelaceStrategyDependency } from "../types";
 import type { CommonControlsSectionStrategyConfig } from "../usage_prediction/common-controls-section-strategy";
 import { HOME_SUMMARIES_FILTERS } from "./helpers/home-summaries";
 import { OTHER_DEVICES_FILTERS } from "./helpers/other-devices-filters";
+// Modified by Emad - the digital-twin overview section (doc 13 §4.1, doc 14 §5.3).
+import type { LocalizeFunc } from "../../../../common/translations/localize";
+import {
+  twinIsSynced,
+  twinPanelConfig,
+  twinPanelHref,
+} from "../../../../emad/twin/load-embed";
 
 export interface HomeOverviewViewStrategyConfig {
   type: "home-overview";
@@ -545,10 +552,50 @@ export class HomeOverviewViewStrategy extends ReactiveElement {
       };
     }
 
+    // Modified by Emad - the digital-twin overview section (doc 14 §5.3): the building's twin
+    // leads the page once emad_bms has a complete revision on disk (the emad-twin panel exists —
+    // "panels" is a registry dependency above, so a late sync regenerates the view). The heading
+    // opens the full panel; the card carries the model, the floor stack and the controller column.
+    const twinPanel = twinPanelConfig(hass);
+    // The Emad strings live in src/translations/emad/, outside the generated key union.
+    const localizeEmad = hass.localize as unknown as LocalizeFunc<string>;
+    const twinSection: LovelaceSectionConfig | undefined = twinIsSynced(
+      twinPanel
+    )
+      ? {
+          type: "grid",
+          column_span: maxColumns,
+          cards: [
+            {
+              type: "heading",
+              heading:
+                localizeEmad("ui.panel.lovelace.strategy.home.emad_twin") ||
+                "Digital twin",
+              heading_style: "title",
+              icon: "mdi:cube-outline",
+              tap_action: {
+                action: "navigate",
+                navigation_path: twinPanelHref(),
+              },
+            } satisfies HeadingCardConfig,
+            {
+              // auto-height: the tile sizes itself from the section's width
+              type: "emad-twin",
+              grid_options: {
+                columns: "full",
+              },
+            },
+          ],
+        }
+      : undefined;
+
     const sections = (
-      [favoritesSection, mobileSummarySection, ...floorsSections] satisfies (
-        LovelaceSectionRawConfig | undefined
-      )[]
+      [
+        twinSection,
+        favoritesSection,
+        mobileSummarySection,
+        ...floorsSections,
+      ] satisfies (LovelaceSectionRawConfig | undefined)[]
     ).filter(Boolean) as LovelaceSectionRawConfig[];
 
     return {

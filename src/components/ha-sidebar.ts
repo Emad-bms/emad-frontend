@@ -42,6 +42,7 @@ import { isMobileClient } from "../util/is_mobile";
 import "./animation/ha-fade-in";
 import "./ha-icon";
 import "./ha-icon-button";
+import "./ha-logo-svg";
 import "./ha-spinner";
 import "./ha-svg-icon";
 import "./ha-tooltip";
@@ -57,6 +58,7 @@ const SORT_VALUE_URL_PATHS = {
 };
 // Emad group first, in this order; emad-connect sits last in the group ("Cloud link") once enrolled.
 const EMAD_PANEL_ORDER = [
+  "emad-dashboard",
   "emad-twin",
   "emad-parking",
   "emad-alarms",
@@ -394,7 +396,10 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
           : nothing
       }
       <div class="title">
-        ${this.sidebarTitle}
+        <div class="emad-sidebar-brand">
+          <ha-logo-svg aria-hidden="true"></ha-logo-svg
+          ><span>${this.sidebarTitle}</span>
+        </div>
         <div class="subtitle">${this.hass.config.location_name}</div>
       </div>
     </div>`;
@@ -776,7 +781,21 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
         .menu ha-icon-button {
           color: var(--sidebar-icon-color);
         }
+        .emad-sidebar-brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 18px;
+          font-weight: 600;
+          letter-spacing: -0.04em;
+        }
+        .emad-sidebar-brand ha-logo-svg {
+          inline-size: 35px;
+          block-size: 35px;
+          flex: 0 0 35px;
+        }
         .subtitle {
+          padding-inline-start: 45px;
           font-size: var(--ha-font-size-s, 12px);
           font-weight: var(--ha-font-weight-normal, 400);
           line-height: 1.2;
@@ -848,7 +867,7 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
         ha-list-item-button {
           flex-shrink: 0;
           margin: 0 var(--ha-space-1) var(--ha-space-1);
-          border-radius: var(--ha-border-radius-sm);
+          border-radius: 0;
           --ha-row-item-min-height: var(--ha-space-10);
           --ha-row-item-padding-block: 0;
           --ha-row-item-padding-inline: var(--ha-space-3);
@@ -870,7 +889,15 @@ class HaSidebar extends SubscribeMixin(ScrollableFadeMixin(LitElement)) {
           color: var(--sidebar-selected-icon-color);
         }
         ha-list-item-button.selected::before {
-          border-radius: var(--ha-border-radius-sm);
+          border-radius: 0;
+          clip-path: polygon(
+            0 0,
+            calc(100% - 9px) 0,
+            100% 9px,
+            100% 100%,
+            9px 100%,
+            0 calc(100% - 9px)
+          );
           position: absolute;
           top: 0;
           right: 0;
