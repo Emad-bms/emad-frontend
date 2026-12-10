@@ -9,6 +9,9 @@
 *.png binary
 *.zip binary
 *.mp3 binary
+# Modified by Emad - fonts are binary. Under the text rule above, git stored two of the Emad fonts with
+# their CR LF byte pairs reduced to LF: 2 and 3 bytes short of the length their own headers declare.
+*.woff2 binary
 
 demo/public/api/camera_proxy_stream/* binary
 demo/public/api/media_player_proxy/* binary
