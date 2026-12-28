@@ -11,7 +11,8 @@ export const emadFontStyles = css`
     font-weight: 400;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2")
+      format("woff2");
     unicode-range:
       U+6??, U+750-77F, U+870-88E, U+890-891, U+897-8E1, U+8E3-8FF, U+200C-200E,
       U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
@@ -29,7 +30,8 @@ export const emadFontStyles = css`
     font-weight: 400;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2")
+      format("woff2");
     unicode-range:
       U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C,
       U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9,
@@ -50,7 +52,8 @@ export const emadFontStyles = css`
     font-weight: 400;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2")
+      format("woff2");
     unicode-range:
       U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190,
       U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299,
@@ -81,7 +84,8 @@ export const emadFontStyles = css`
     font-weight: 400;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -93,7 +97,8 @@ export const emadFontStyles = css`
     font-weight: 400;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -105,7 +110,8 @@ export const emadFontStyles = css`
     font-weight: 500;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2")
+      format("woff2");
     unicode-range:
       U+6??, U+750-77F, U+870-88E, U+890-891, U+897-8E1, U+8E3-8FF, U+200C-200E,
       U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
@@ -123,7 +129,8 @@ export const emadFontStyles = css`
     font-weight: 500;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2")
+      format("woff2");
     unicode-range:
       U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C,
       U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9,
@@ -144,7 +151,8 @@ export const emadFontStyles = css`
     font-weight: 500;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2")
+      format("woff2");
     unicode-range:
       U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190,
       U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299,
@@ -175,7 +183,8 @@ export const emadFontStyles = css`
     font-weight: 500;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -187,7 +196,8 @@ export const emadFontStyles = css`
     font-weight: 500;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -199,7 +209,8 @@ export const emadFontStyles = css`
     font-weight: 600;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2")
+      format("woff2");
     unicode-range:
       U+6??, U+750-77F, U+870-88E, U+890-891, U+897-8E1, U+8E3-8FF, U+200C-200E,
       U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
@@ -217,7 +228,8 @@ export const emadFontStyles = css`
     font-weight: 600;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2")
+      format("woff2");
     unicode-range:
       U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C,
       U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9,
@@ -238,7 +250,8 @@ export const emadFontStyles = css`
     font-weight: 600;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2")
+      format("woff2");
     unicode-range:
       U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190,
       U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299,
@@ -269,7 +282,8 @@ export const emadFontStyles = css`
     font-weight: 600;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -281,7 +295,8 @@ export const emadFontStyles = css`
     font-weight: 600;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -293,7 +308,8 @@ export const emadFontStyles = css`
     font-weight: 700;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/3fd1b3eda9c5392f-s.p.2ae7fa5d.woff2")
+      format("woff2");
     unicode-range:
       U+6??, U+750-77F, U+870-88E, U+890-891, U+897-8E1, U+8E3-8FF, U+200C-200E,
       U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
@@ -311,7 +327,8 @@ export const emadFontStyles = css`
     font-weight: 700;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0bcb14a778645c1f-s.80192c65.woff2")
+      format("woff2");
     unicode-range:
       U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C,
       U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9,
@@ -332,7 +349,8 @@ export const emadFontStyles = css`
     font-weight: 700;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/cacc9745706895a8-s.7e35873a.woff2")
+      format("woff2");
     unicode-range:
       U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190,
       U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299,
@@ -363,7 +381,8 @@ export const emadFontStyles = css`
     font-weight: 700;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/6ae070eaf7847c89-s.a5cdf1ce.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -375,7 +394,8 @@ export const emadFontStyles = css`
     font-weight: 700;
     font-stretch: 100%;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/14a9d8930cac1a04-s.84f01aea.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -394,7 +414,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 300;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2")
+      format("woff2");
     unicode-range:
       U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0,
       U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
@@ -404,7 +425,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 300;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -415,7 +437,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 300;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -426,7 +449,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2")
+      format("woff2");
     unicode-range:
       U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0,
       U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
@@ -436,7 +460,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -447,7 +472,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -458,7 +484,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2")
+      format("woff2");
     unicode-range:
       U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0,
       U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
@@ -468,7 +495,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -479,7 +507,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -490,7 +519,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 600;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2")
+      format("woff2");
     unicode-range:
       U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0,
       U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
@@ -500,7 +530,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 600;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -511,7 +542,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 600;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -522,7 +554,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 700;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/32687112bd2dd8db-s.cfdd66c2.woff2")
+      format("woff2");
     unicode-range:
       U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0,
       U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
@@ -532,7 +565,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 700;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/28868e710e86be81-s.c30238d4.woff2")
+      format("woff2");
     unicode-range:
       U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308,
       U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -543,7 +577,8 @@ export const emadFontStyles = css`
     font-style: normal;
     font-weight: 700;
     font-display: swap;
-    src: url(${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2") format("woff2");
+    src: url("${unsafeCSS(__STATIC_PATH__)}fonts/emad/0c89a48fa5027cee-s.p.4564287c.woff2")
+      format("woff2");
     unicode-range:
       U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308,
       U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,

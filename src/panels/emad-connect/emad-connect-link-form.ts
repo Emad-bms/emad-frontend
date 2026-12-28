@@ -91,7 +91,7 @@ export class EmadConnectLinkForm extends LitElement {
       <div class="actions">
         <ha-button
           variant="brand"
-          appearance="filled"
+          appearance="accent"
           .loading=${this.busy}
           .disabled=${this.busy || !this.value.trim()}
           @click=${this._check}
@@ -166,13 +166,17 @@ export class EmadConnectLinkForm extends LitElement {
       display: block;
     }
     h2 {
-      margin: 0 0 8px;
-      font-size: var(--ha-font-size-2xl, 24px);
-      font-weight: var(--ha-font-weight-medium, 500);
+      margin: 0 0 12px;
+      font-size: var(--ha-font-size-xl, 20px);
+      font-weight: 550;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
     }
     p {
       margin: 0 0 16px;
       color: var(--secondary-text-color);
+      font-size: 13px;
+      line-height: 1.6;
     }
     .row {
       display: flex;
@@ -191,12 +195,30 @@ export class EmadConnectLinkForm extends LitElement {
     }
     .actions {
       display: flex;
-      justify-content: flex-end;
+      justify-content: stretch;
       margin-top: 16px;
+    }
+    .actions ha-button {
+      inline-size: 100%;
+      --ha-button-border-radius: 4px;
+      --wa-border-radius-m: 4px;
+      --wa-color-brand-fill-loud: #69e1b7;
+      --wa-color-brand-on-loud: #181715;
+    }
+    .row ha-input {
+      min-inline-size: 0;
+      --ha-border-radius-md: 5px;
+      --wa-border-radius-m: 5px;
+    }
+    .row ha-input::part(input) {
+      direction: ltr;
+      text-align: start;
     }
     .hint {
       margin-top: 16px;
-      font-size: var(--ha-font-size-s, 12px);
+      font-size: 11px;
+      line-height: 1.6;
+      margin-bottom: 0;
     }
     ha-alert {
       display: block;
