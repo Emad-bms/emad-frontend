@@ -34,6 +34,8 @@ const ALWAYS_LOADED_TYPES = new Set([
 ]);
 
 const LAZY_LOAD_TYPES = {
+  // Modified by Emad - the digital-twin overview card (doc 13 §4.1, doc 14 §5.3).
+  "emad-twin": () => import("../../../emad/cards/hui-emad-twin-card"),
   "alarm-panel": () => import("../cards/hui-alarm-panel-card"),
   area: () => import("../cards/hui-area-card"),
   calendar: () => import("../cards/hui-calendar-card"),

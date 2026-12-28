@@ -10,6 +10,11 @@ import { mkdir, readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { PassThrough, Transform } from "node:stream";
 import { finished } from "node:stream/promises";
+// Modified by Emad - merge src/translations/emad/<locale>.json and rebrand the product name (doc 06 B7).
+import {
+  EMAD_TRANSLATIONS_DIR,
+  rebrandTranslations,
+} from "../emad-rebrand.cjs";
 import env from "../env.cjs";
 import paths from "../paths.cjs";
 import "./fetch-nightly-translations.js";
@@ -156,9 +161,16 @@ const createTestTranslation = () =>
  */
 const createMasterTranslation = () =>
   gulp
-    .src([EN_SRC, ...(mergeBackend ? [`${inBackendDir}/en.json`] : [])], {
-      allowEmpty: true,
-    })
+    .src(
+      [
+        EN_SRC,
+        `${EMAD_TRANSLATIONS_DIR}/en.json`,
+        ...(mergeBackend ? [`${inBackendDir}/en.json`] : []),
+      ],
+      {
+        allowEmpty: true,
+      }
+    )
     .pipe(new CustomJSON(lokaliseTransform))
     .pipe(new MergeJSON("en"))
     .pipe(gulp.dest(workDir));
@@ -199,6 +211,10 @@ const createTranslations = async () => {
       callback(null, file);
     },
   }).setMaxListeners(translationFiles.length + 1);
+  const rebrandStream = new CustomJSON((data, filePath) =>
+    rebrandTranslations(data, basename(filePath, ".json"))
+  ).setMaxListeners(translationFiles.length + 1);
+  rebrandStream.pipe(hashStream);
   const fragmentsStream = hashStream
     .pipe(
       new CustomJSON((data) =>
@@ -240,7 +256,7 @@ const createTranslations = async () => {
   const masterStream = gulp
     .src(`${workDir}/en.json`)
     .pipe(new PassThrough({ objectMode: true }));
-  masterStream.pipe(hashStream, { end: false });
+  masterStream.pipe(rebrandStream, { end: false });
   const mergesFinished = [finished(masterStream)];
   for (const translationFile of translationFiles) {
     const locale = basename(translationFile, ".json");
@@ -251,7 +267,10 @@ const createTranslations = async () => {
       if (lang === TEST_LOCALE) {
         mergeFiles.push(`${workDir}/${TEST_LOCALE}.json`);
       } else if (lang !== "en") {
-        mergeFiles.push(`${inFrontendDir}/${lang}.json`);
+        mergeFiles.push(
+          `${inFrontendDir}/${lang}.json`,
+          `${EMAD_TRANSLATIONS_DIR}/${lang}.json`
+        );
         if (mergeBackend) {
           mergeFiles.push(`${inBackendDir}/${lang}.json`);
         }
@@ -261,13 +280,13 @@ const createTranslations = async () => {
       .src(mergeFiles, { allowEmpty: true })
       .pipe(new MergeJSON(locale, enMaster, emptyReviver));
     mergesFinished.push(finished(mergeStream));
-    mergeStream.pipe(hashStream, { end: false });
+    mergeStream.pipe(rebrandStream, { end: false });
   }
 
   // Wait for all merges to finish, then it's safe to end writing to the
   // downstream pipeline and wait for all fragments to finish writing.
   await Promise.all(mergesFinished);
-  hashStream.end();
+  rebrandStream.end();
   await finished(fragmentsStream);
 };
 

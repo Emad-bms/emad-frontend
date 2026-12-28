@@ -1,19 +1,19 @@
+// Modified by Emad — B4: renders the Emad mark; the element name is kept so call sites are untouched (doc 06 §4).
 import type { TemplateResult } from "lit";
 import { css, LitElement, html } from "lit";
 import { customElement } from "lit/decorators";
 
+const EMAD_MARK =
+  "M797.53 502.13 538.66 547.78V484.13L797.53 438.48ZM764.64 417.85l-151.72 26.75v-36.95c9.93-11.83 16.37-19.51 26.3-31.34l125.42-22.12ZM417.16 569.38 203.45 607.06V543.41L417.16 505.73ZM417.16 479.17l-151.52 26.72v-63.65l114.17-20.13c15.16 12.72 22.19 18.62 37.35 31.34ZM655.62 618.73l-159.08 28.05c-20.21-16.96-29.59-24.83-49.81-41.79V410.25l63.65-11.22v181.66l145.23-25.61Z";
+
 @customElement("ha-logo-svg")
 export class HaLogoSvg extends LitElement {
   protected render(): TemplateResult {
-    return html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-      <path
-        fill="#18BCF2"
-        d="M240 224.762a15 15 0 0 1-15 15H15a15 15 0 0 1-15-15v-90c0-8.25 4.77-19.769 10.61-25.609l98.78-98.7805c5.83-5.83 15.38-5.83 21.21 0l98.79 98.7895c5.83 5.83 10.61 17.36 10.61 25.61v90-.01Z"
-      />
-      <path
-        fill="#F2F4F9"
-        d="m107.27 239.762-40.63-40.63c-2.09.72-4.32 1.13-6.64 1.13-11.3 0-20.5-9.2-20.5-20.5s9.2-20.5 20.5-20.5 20.5 9.2 20.5 20.5c0 2.33-.41 4.56-1.13 6.65l31.63 31.63v-115.88c-6.8-3.3395-11.5-10.3195-11.5-18.3895 0-11.3 9.2-20.5 20.5-20.5s20.5 9.2 20.5 20.5c0 8.07-4.7 15.05-11.5 18.3895v81.27l31.46-31.46c-.62-1.96-.96-4.04-.96-6.2 0-11.3 9.2-20.5 20.5-20.5s20.5 9.2 20.5 20.5-9.2 20.5-20.5 20.5c-2.5 0-4.88-.47-7.09-1.29L129 208.892v30.88z"
-      />
+    return html`<svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="153 153 694 694"
+    >
+      <path fill="#60C093" d=${EMAD_MARK} />
     </svg>`;
   }
 
@@ -36,6 +36,7 @@ export class HaLogoSvg extends LitElement {
     }
   `;
 }
+
 declare global {
   interface HTMLElementTagNameMap {
     "ha-logo-svg": HaLogoSvg;

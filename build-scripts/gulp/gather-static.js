@@ -84,6 +84,16 @@ function copyFonts(staticDir) {
   );
 }
 
+// Modified by Emad - F3: vendored embed artefacts (src/emad/embed/) ship inside the wheel at /static/emad/ (doc 13 §4.1).
+function copyEmadEmbed(staticDir) {
+  const source = polyPath("src/emad/embed");
+  if (fs.existsSync(source)) {
+    fs.copySync(source, genStaticPath(staticDir)("emad/"), {
+      filter: (src) => !src.endsWith(".gitkeep"),
+    });
+  }
+}
+
 function copyQrScannerWorker(staticDir) {
   const staticPath = genStaticPath(staticDir);
   copyFileDir(npmPath("qr-scanner/qr-scanner-worker.min.js"), staticPath("js"));
@@ -144,6 +154,9 @@ gulp.task("copy-static-app", async () => {
   // Qr Scanner assets
   copyZXingWasm(staticDir);
   copyQrScannerWorker(staticDir);
+
+  // Emad embed artefacts
+  copyEmadEmbed(staticDir);
 });
 
 gulp.task("copy-static-demo", async () => {

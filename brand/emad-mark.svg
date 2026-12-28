@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="153 153 694 694" role="img" aria-label="Emad">
+  <!-- Emad mark, taken verbatim from emad-web/public/logo.svg (the black square dropped, view box cropped to a square around the glyph). Fill kept at the brand asset's #60C093; the product accent is #69E1B7. -->
+  <g fill="#60C093">
+    <polygon points="797.53 502.13 538.66 547.78 538.66 484.13 797.53 438.48 797.53 502.13"/>
+    <path d="M764.64,417.85l-151.72,26.75v-36.95c9.93-11.83,16.37-19.51,26.3-31.34l125.42-22.12v63.65Z"/>
+    <polygon points="417.16 569.38 203.45 607.06 203.45 543.41 417.16 505.73 417.16 569.38"/>
+    <path d="M417.16,479.17l-151.52,26.72v-63.65l114.17-20.13c15.16,12.72,22.19,18.62,37.35,31.34v25.72Z"/>
+    <path d="M655.62,618.73l-159.08,28.05c-20.21-16.96-29.59-24.83-49.81-41.79v-194.74l63.65-11.22v181.66l145.23-25.61v63.65Z"/>
+  </g>
+</svg>

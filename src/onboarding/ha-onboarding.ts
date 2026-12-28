@@ -45,7 +45,7 @@ import "./onboarding-analytics";
 import "./onboarding-create-user";
 import "./onboarding-loading";
 import "./onboarding-welcome";
-import "./onboarding-welcome-links";
+// Modified by Emad - B8: no community/companion-app promotion and no Home Assistant Cloud restore in the Emad onboarding (doc 06 §4, doc 19 §3.1).
 
 type OnboardingEvent =
   | {
@@ -106,9 +106,6 @@ class HaOnboarding extends litLocalizeLiteMixin(HassElement) {
 
   @state() private _page = extractSearchParam("page");
 
-  private _mobileApp =
-    extractSearchParam("redirect_uri") === "homeassistant://auth-callback";
-
   connectedCallback() {
     super.connectedCallback();
     mainWindow.addEventListener("location-changed", this._updatePage);
@@ -130,14 +127,6 @@ class HaOnboarding extends litLocalizeLiteMixin(HassElement) {
       <ha-card>
         <div class="card-content">${this._renderStep()}</div>
       </ha-card>
-      ${
-        this._init && !this._restoring
-          ? html`<onboarding-welcome-links
-              .localize=${this.localize}
-              .mobileApp=${this._mobileApp}
-            ></onboarding-welcome-links>`
-          : nothing
-      }
       <div class="footer">
         <ha-language-picker
           .value=${this.language}

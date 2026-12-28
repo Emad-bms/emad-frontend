@@ -11,6 +11,9 @@ const TerserPlugin = require("terser-webpack-plugin");
 // eslint-disable-next-line @typescript-eslint/naming-convention
 const { WebpackManifestPlugin } = require("rspack-manifest-plugin");
 const log = require("fancy-log");
+// Modified by Emad - product-name rewrite of the emitted chunks (doc 06 B7).
+// eslint-disable-next-line @typescript-eslint/naming-convention
+const { EmadRebrandPlugin } = require("./emad-rebrand-plugin.cjs");
 // eslint-disable-next-line @typescript-eslint/naming-convention
 const SafeWebpackBar = require("./safe-webpackbar.cjs");
 const paths = require("./paths.cjs");
@@ -154,6 +157,7 @@ const createRspackConfig = ({
       },
     },
     plugins: [
+      new EmadRebrandPlugin(),
       !isStatsBuild && new SafeWebpackBar({ fancy: !isProdBuild }),
       new WebpackManifestPlugin({
         // Only include the JS of entrypoints

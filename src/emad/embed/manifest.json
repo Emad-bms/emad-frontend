@@ -1,0 +1,26 @@
+{
+  "js": "emad-twin-viewer.177R8LvF.js",
+  "css": "emad-twin-viewer.DpRfsbA-.css",
+  "portalCss": "emad-twin-viewer.portal.d1a1ef14.css",
+  "chunks": [
+    "emad-twin-viewer.digital-twin-canvas.C4DMNaA2.js",
+    "emad-twin-viewer.index.DpE1Jo1q.js",
+    "emad-twin-viewer.landscape-immersive-scene.BBn9z60x.js",
+    "emad-twin-viewer.performance-monitor.CKyrEt1L.js",
+    "emad-twin-viewer.twin-map-view.DJv6qW44.js"
+  ],
+  "source": "local",
+  "builtAt": "2026-11-19T06:08:20.394Z",
+  "emadWebCommit": "21cc7c033",
+  "bytes": {
+    "emad-twin-viewer.177R8LvF.js": 173,
+    "emad-twin-viewer.digital-twin-canvas.C4DMNaA2.js": 199822,
+    "emad-twin-viewer.index.DpE1Jo1q.js": 1906824,
+    "emad-twin-viewer.landscape-immersive-scene.BBn9z60x.js": 81726,
+    "emad-twin-viewer.performance-monitor.CKyrEt1L.js": 1682838,
+    "emad-twin-viewer.twin-map-view.DJv6qW44.js": 3278291,
+    "emad-twin-viewer.DpRfsbA-.css": 266937,
+    "emad-twin-viewer.portal.d1a1ef14.css": 262755
+  },
+  "sourcePatchSha256": "46e64c9d54121145f85a202f771c8b4b800dc860a251706609778b47d6c6135d"
+}

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+<!-- Modified by Emad — B1 title, B8/B9 header logo alt (doc 06 §4) -->
 <html>
   <head>
-    <title>Home Assistant</title>
+    <title>Emad Site Controller</title>
     <%= renderTemplate("_header.html.template") %>
     <%= renderTemplate("_style_base.html.template") %>
     <style>
@@ -47,7 +48,7 @@
   <body>
     <div class="content">
       <div class="header">
-        <img src="/static/icons/favicon-192x192.png" alt="Home Assistant" />
+        <img src="/static/icons/favicon-192x192.png" alt="Emad" />
       </div>
       <ha-authorize></ha-authorize>
     </div>

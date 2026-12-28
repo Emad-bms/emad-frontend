@@ -13,18 +13,19 @@ export const colorStyles = css`
 
     /* main interface colors */
     --primary-color: var(--ha-color-primary-40);
-    --dark-primary-color: #0288d1;
-    --darker-primary-color: #016194;
-    --light-primary-color: #b3e5fc;
-    --accent-color: #ff9800;
+    /* Modified by Emad: B14 defaults (mint primary, Emad orange accent) */
+    --dark-primary-color: #2fa57c;
+    --darker-primary-color: #176b4e;
+    --light-primary-color: #cef5e8;
+    --accent-color: #ff9f1c;
     --divider-color: rgba(0, 0, 0, 0.12);
     --outline-color: rgba(0, 0, 0, 0.12);
     --outline-hover-color: rgba(0, 0, 0, 0.24);
     --shadow-color: rgba(0, 0, 0, 0.16);
 
     /* rgb */
-    --rgb-primary-color: 0, 154, 199;
-    --rgb-accent-color: 255, 152, 0;
+    --rgb-primary-color: 47, 165, 124;
+    --rgb-accent-color: 255, 159, 28;
     --rgb-primary-text-color: 33, 33, 33;
     --rgb-secondary-text-color: 114, 114, 114;
     --rgb-text-primary-color: 255, 255, 255;
